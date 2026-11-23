@@ -28,8 +28,11 @@ img{
     
 }
 .elso-kep{
-    
+   
     margin-left: 10px;
+}
+#ko , #papir , #ollo{
+     border: 0px red solid;
 }
 h1{
     font-size: 42px;

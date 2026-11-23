@@ -27,6 +27,8 @@ function jatek (userChoice){
 
     let computerChoice = valasztasok[random];
 
+    console.log(computerChoice)
+
     document.getElementById("eredmenyKep").src = `Images/${computerChoice}.png`
 
 
@@ -40,9 +42,10 @@ function jatek (userChoice){
         || userChoice == "ollo" && computerChoice == "ko"
     )  {
         computerPoint++;
-        document.getElementById("eredmeny").innerHTML("Vesztettél")
-        document.getElementById("computerpointK").innerHTML({computerPoint})
+        document.getElementById("eredmeny").innerHTML = "Vesztettél"
+        
         buttonPress ++;
+       document.getElementById("computerPointK").innerHTML = computerPoint
 
 
     }
@@ -53,17 +56,19 @@ function jatek (userChoice){
     ){  
           userPoint++;
           
-        document.getElementById("eredmeny").innerHTML("Te nyertél")
-        document.getElementById("userPointK").innerHTML({userPoint})
+        document.getElementById("eredmeny").innerHTML = "Te nyertél"
+        document.getElementById("userPointK").innerHTML = userPoint
         buttonPress ++;
+        
 
     }
     else{
-        console.log("Döntetlen")
+        document.getElementById("eredmeny").innerHTML = "Döntetlen"
         buttonPress ++;
     }
     if(buttonPress == 10 ){
         console.log("Játék vége")
+        console.log(buttonPress)
     }
    
     
