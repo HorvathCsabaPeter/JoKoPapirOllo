@@ -1,3 +1,4 @@
+
 let userPoint = 0;
 let computerPoint = 0;
 let buttonPress = 0;
@@ -22,12 +23,12 @@ function jatek (userChoice){
 
     
 
-    console.log(random)
+    
     
 
     let computerChoice = valasztasok[random];
 
-    console.log(computerChoice)
+    
 
     document.getElementById("eredmenyKep").src = `Images/${computerChoice}.png`
 
@@ -66,25 +67,40 @@ function jatek (userChoice){
         document.getElementById("eredmeny").innerHTML = "Döntetlen"
         buttonPress ++;
     }
+    
     if(buttonPress == 10 ){
         console.log("Játék vége")
-        console.log(buttonPress)
+        indito =document.getElementById("indito").style.display = "flex"
+       document.getElementById("ko" ).onclick = null;
+        document.getElementById("papir" ).onclick = null;
+         document.getElementById("ollo" ).onclick = null;
+
+        if(indito.onclick){jatek.reload()}
+        
+            
+        
+       
+         
+        
+        
     }
-   
-    
-   
-    
-
-    
-    
-
-   
-    
-
-
-
-
+       
 }
+   
+    
+   
+    
+
+    
+    
+
+   
+    
+
+
+
+
+
 
 
 
