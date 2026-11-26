@@ -35,18 +35,18 @@ function Jatek(playerChoice){
              if(gepEredmeny === 10){
                   document.getElementById('eredmeny').innerHTML = "Sajnálom vesztettél"
 
-                  document.getElementById('ko').onclick = null
-                  document.getElementById('papir').onclick = null
-                  document.getElementById('ollo').onclick = null
-                   document.getElementById('indito').style.display = "flex"
+                document.getElementById('ko').style.pointerEvents = 'none';
+                document.getElementById('papir').style.pointerEvents = 'none';
+                document.getElementById('ollo').style.pointerEvents = 'none';
+                document.getElementById('indito').style.display = "flex"
                     
 
              }
              else if(playerEredmeny === 10){
                 document.getElementById('eredmeny').innerHTML = "Gratulálok győztél"
-                document.getElementById('ko').onclick = null
-                document.getElementById('papir').onclick = null
-                document.getElementById('ollo').onclick = null
+                 document.getElementById('ko').style.pointerEvents = 'none';
+                document.getElementById('papir').style.pointerEvents = 'none';
+                document.getElementById('ollo').style.pointerEvents = 'none';
                  document.getElementById('indito').style.display = "flex"
              }
             }
@@ -65,16 +65,16 @@ function Jatek(playerChoice){
 
             if(playerEredmeny === 10){
                 document.getElementById('eredmeny').innerHTML = "Gratulálok győztél"
-                document.getElementById('ko').onclick = null
-                document.getElementById('papir').onclick = null
-                document.getElementById('ollo').onclick = null
+                 document.getElementById('ko').style.pointerEvents = 'none';
+                document.getElementById('papir').style.pointerEvents = 'none';
+                document.getElementById('ollo').style.pointerEvents = 'none';
                 document.getElementById('indito').style.display = "flex"
             }
             else if(gepEredmeny === 10){
                 document.getElementById('eredmeny').innerHTML = "Sajnálom vesztettél"
-                document.getElementById('ko').onclick = null
-                document.getElementById('papir').onclick = null
-                document.getElementById('ollo').onclick = null
+                document.getElementById('ko').style.pointerEvents = 'none';
+                document.getElementById('papir').style.pointerEvents = 'none';
+                document.getElementById('ollo').style.pointerEvents = 'none';
                  document.getElementById('indito').style.display = "flex"
              }
         }
@@ -83,6 +83,9 @@ function Jatek(playerChoice){
         gepEredmeny = 0;
         document.getElementById('userPointK').textContent = 0;
         document.getElementById('computerPointK').textContent = 0;
+        document.getElementById('ko').style.pointerEvents = 'auto'
+        document.getElementById('papir').style.pointerEvents = 'auto'
+        document.getElementById('ollo').style.pointerEvents = 'auto'
    
         restartButton.style.display = "none";
         
