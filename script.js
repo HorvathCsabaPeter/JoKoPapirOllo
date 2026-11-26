@@ -1,106 +1,110 @@
 
-let userPoint = 0;
-let computerPoint = 0;
-let buttonPress = 0;
+const valasztasok = ["ko" , "papir", "ollo"]
 
-function jatek (userChoice){
-    let valasztasok = ["ko","papir","ollo"]
-    let random = Math.floor(Math.random()*3)
+const restartButton = document.getElementById('indito');
 
-   document.getElementById("ko").style.borderWidth = 0;
-   document.getElementById("ollo").style.borderWidth = 0;
-   document.getElementById("papir").style.borderWidth = 0;
-
-   if(userChoice == "ko"){
-    document.getElementById("ko").style.borderWidth = "2px";
-   }
-   else if(userChoice == "ollo"){
-    document.getElementById("ollo").style.borderWidth = "2px";
-   }
-   else{
-    document.getElementById("papir").style.borderWidth = "2px";
-   }
-
-    
-
-    
-    
-
-    let computerChoice = valasztasok[random];
-
-    
-
-    document.getElementById("eredmenyKep").src = `Images/${computerChoice}.png`
+let playerEredmeny = 0
+let gepEredmeny = 0
 
 
+ 
 
+function Jatek(playerChoice){
+    const computerChoice = valasztasok[Math.floor(Math.random() * 3)]
    
+    console.log("Jatékos: " + playerChoice)
+    console.log("Gép: " + computerChoice)
 
-    console.log(computerChoice)
-
-    if(userChoice == "ko" && computerChoice == "papir"
-        || userChoice == "papir" && computerChoice == "ollo"
-        || userChoice == "ollo" && computerChoice == "ko"
-    )  {
-        computerPoint++;
-        document.getElementById("eredmeny").innerHTML = "Vesztettél"
-        
-        buttonPress ++;
-       document.getElementById("computerPointK").innerHTML = computerPoint
-
+    if(computerChoice === playerChoice){
+        document.getElementById('eredmeny').innerHTML = "Döntetlen"
+        console.log("Döntetlen")
+         console.log("  ")
 
     }
-    else if ( userChoice == "ollo" && computerChoice == "papir" 
-        || userChoice == "papir" && computerChoice == "ko"
-        || userChoice == "ko" && computerChoice == "papir"
-        || userChoice == "ko" && computerChoice == "ollo"
-    ){  
-          userPoint++;
-          
-        document.getElementById("eredmeny").innerHTML = "Te nyertél"
-        document.getElementById("userPointK").innerHTML = userPoint
-        buttonPress ++;
-        
+    else if(computerChoice === "ko" && playerChoice === "ollo"  ||
+        computerChoice === "papir" && playerChoice === "ko" ||
+        computerChoice === "ollo" && playerChoice === "papir")
+        {
 
-    }
-    else{
-        document.getElementById("eredmeny").innerHTML = "Döntetlen"
-        buttonPress ++;
-    }
+             document.getElementById('eredmeny').innerHTML = "Vesztettél"
+             gepEredmeny++
+             document.getElementById('computerPointK').innerHTML = gepEredmeny
+             console.log("Vesztettél")
+             console.log("  ")
+
+             if(gepEredmeny === 10){
+                  document.getElementById('eredmeny').innerHTML = "Sajnálom vesztettél"
+
+                  document.getElementById('ko').onclick = null
+                  document.getElementById('papir').onclick = null
+                  document.getElementById('ollo').onclick = null
+                   document.getElementById('indito').style.display = "flex"
+                    
+
+             }
+             else if(playerEredmeny === 10){
+                document.getElementById('eredmeny').innerHTML = "Gratulálok győztél"
+                document.getElementById('ko').onclick = null
+                document.getElementById('papir').onclick = null
+                document.getElementById('ollo').onclick = null
+                 document.getElementById('indito').style.display = "flex"
+             }
+            }
+
     
-    if(buttonPress == 10 ){
-        console.log("Játék vége")
-        indito =document.getElementById("indito").style.display = "flex"
-       document.getElementById("ko" ).onclick = null;
-        document.getElementById("papir" ).onclick = null;
-         document.getElementById("ollo" ).onclick = null;
+        
+    else if(computerChoice === "ko" && playerChoice === "papir" ||
+        computerChoice === "papir" && playerChoice === "ollo"   ||
+        computerChoice === "ollo"  && playerChoice === "ko")
+        {
+            document.getElementById('eredmeny').innerHTML = "Nyertél"
+            playerEredmeny++
+            document.getElementById('userPointK').innerHTML = playerEredmeny
+            console.log("Nyertél")
+            console.log("   ")
 
-        if(indito.onclick){jatek.reload()}
+            if(playerEredmeny === 10){
+                document.getElementById('eredmeny').innerHTML = "Gratulálok győztél"
+                document.getElementById('ko').onclick = null
+                document.getElementById('papir').onclick = null
+                document.getElementById('ollo').onclick = null
+                document.getElementById('indito').style.display = "flex"
+            }
+            else if(gepEredmeny === 10){
+                document.getElementById('eredmeny').innerHTML = "Sajnálom vesztettél"
+                document.getElementById('ko').onclick = null
+                document.getElementById('papir').onclick = null
+                document.getElementById('ollo').onclick = null
+                 document.getElementById('indito').style.display = "flex"
+             }
+        }
+    function Ujrainditas() {
+        playerEredmeny = 0;
+        gepEredmeny = 0;
+        document.getElementById('userPointK').textContent = 0;
+        document.getElementById('computerPointK').textContent = 0;
+   
+        restartButton.style.display = "none";
         
-            
-        
-       
-         
-        
-        
-    }
-       
+
 }
-   
+
+restartButton.onclick = Ujrainditas;
+
+
+
+
+
+
+}
+
+    
+    
+
+    
+    
+
     
    
-    
-
-    
-    
-
-   
-    
-
-
-
-
-
-
 
 
