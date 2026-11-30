@@ -1,112 +1,65 @@
-
 <!DOCTYPE html>
 <html lang="hu">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kő Papír Olló</title>
+    <title>Ko-Papir-Ollo</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    
+    <div class="Full" id="Full">
+        <div id="regisz">
 
-    <div class="rendezo">
-
-        <div class="main">
-
+            <p >Email cimed  </p>
+            <input id="email" >
             
-            <div id="urlapBox" class="urlapBox">
+            <p>Felhasználó neved: </p>
+            <input id="nev-bekeres">
 
-                
-                <h1>Regisztráció</h1>
+            <br>
 
-                <input
-                    id="emailIp"
-                    placeholder="csaba@turr.hu"
-                    type="text"
-                >
+            <button id="start" onclick="Check()">Kezdés</button>
 
-                <input
-                    id="userIp"
-                    placeholder="Név"
-                    type="text"
-                    minlength="8"
-                    maxlength="20"
-                >
+            <p id="hiba"></p>
 
-                <button onclick="check()">Mehet!</button>
-
-                <p id="hiba"></p>
-
-            </div>
+       </div>
 
 
-           
-            <div id="nyertBlock" class="KozepNyer">
-                <h1 class="vegsoH1">Nyertes: <span id="nyertesSpan"></span></h1>
-                <p>Te: <span id="tePontEnd">0</span> | Gép: <span id="gepPontEnd">0</span></p>
-                <button type="button" class="bt" onclick="resi()">Újrainditas</button>
-            </div>
 
-
-           
-            <div id="tunes" class="tunes" style="display: none;">
-
-                
-
+            <div id="ghost">
                 <h2>Válassz!</h2>
 
-                <div class="imgContainer">
+                <div class="valasztasok" id="valasztasok">
 
-                    <img
-                        id="koImg"
-                        onclick="play('ko')"
-                        class="seletedImg"
-                        src="img/ko.png"
-                        alt="Kő"
-                    >
-
-                    <img
-                        id="papirImg"
-                        onclick="play('papir')"
-                        class="seletedImg"
-                        src="img/papir.png"
-                        alt="Papír"
-                    >
-
-                    <img
-                        id="olloImg"
-                        onclick="play('ollo')"
-                        class="seletedImg"
-                        src="img/ollo.png"
-                        alt="Olló"
-                    >
+                    <img id="ko" src="./Images/ko.png" onclick="Jatek('ko')">
+                    <img id="papir" src="./Images/papir.png" onclick="Jatek('papir')">
+                    <img id="ollo" src="./Images/ollo.png" onclick="Jatek('ollo')">
 
                 </div>
 
-                <h2>Gép választása</h2>
 
-                <img id="gepKep" src="img/ollo.png" alt="Gép választása">
+                <h2>Gép Választása</h2>
+                <img id="gep-valasztasa" src="" onclick="Jatek('gep-valasztasa')">
 
-                <h3>
-                    
-                    <span id="nyertes"></span>
-                </h3>
+                <h2 id="eredmeny" onclick="Jatek('eredmeny')">-------</h2>
 
-                <p id="userNameh1"> pontod</p>
-                <p id="tePont" class="pirosP">0</p>
+                <p id="nev" onclick="Jatek('nev')"></p>
+                <p id="jatekos-pontja" onclick="Jatek('jatekos-pontja')">0</p>
 
-                <p>Gép pontja</p>
-                <p id="gepPont" class="pirosP">0</p>
+                <p>Gép Pontja</p>
+                <p id="gep-pontja" onclick="Jatek('gep-pontja')" >0</p>
 
-            </div>
+            
+                <button id="resi" onclick="Resi('resi')">Újrainditás</button>
 
-        </div>
 
+                </div>
     </div>
+    
 
     <script src="script.js"></script>
 
 </body>
+
 </html>

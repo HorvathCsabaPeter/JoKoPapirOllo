@@ -1,19 +1,24 @@
-let userPoint = 0;
-let computerPoint = 0;
-let userNaemff = "";
+document.getElementById("ko").style.border = "none";
+document.getElementById("papir").style.border = "none";
+document.getElementById("ollo").style.border = "none";
 
-const magyarABC = [
+let jatekosPontja = 0;
+let gepPontja = 0;
+
+
+const ABC = [
     "a", "á", "b", "c", "d", "e", "é",
     "f", "g", "h", "i", "í", "j", "k", "l",
     "m", "n", "o", "ó", "ö", "ő", "p", "q", "r",
     "s", "t", "u", "ú", "ü", "ű", "v", "w",
     "x", "y", "z"
-];
+]
 
-function check() {
+
+function Check() {
     let hibaUzenet = "";
-    let email = document.getElementById("emailIp").value;
-    let userName = document.getElementById("userIp").value;
+    let email = document.getElementById("email").value.trim();
+    let userName = document.getElementById("nev-bekeres").value.trim();
 
     let kukacHelye = -1;
     let pontHelye = -1;
@@ -30,9 +35,7 @@ function check() {
 
     if (kukacHelye == -1 || pontHelye == -1) {
         hibaUzenet += "Ez nem egy email!<br>";
-    }
-
-    if (pontHelye < kukacHelye || pontHelye == kukacHelye + 1) {
+    } else if (pontHelye < kukacHelye || pontHelye == kukacHelye + 1) {
         hibaUzenet += "Nem jó az email sorrend!<br>";
     }
 
@@ -41,7 +44,7 @@ function check() {
     }
 
     for (let g = 0; g < userName.length; g++) {
-        if (!magyarABC.includes(userName[g].toLowerCase())) {
+        if (!ABC.includes(userName[g].toLowerCase())) {
             magyarAbeceBetu = true;
         }
     }
@@ -50,93 +53,109 @@ function check() {
         hibaUzenet += "A felhasználónév karakterei nem megfelelőek!<br>";
     }
 
-    if (hibaUzenet == "") {
-        document.getElementById("urlapBox").style.display = "none";
-        document.getElementById("tunes").style.display = "block";
-        document.getElementById("userNameh1").innerHTML = userName + " Pontja";
-        userNaemff = userName;
-    }
-
     document.getElementById("hiba").innerHTML = hibaUzenet;
+
+    if (hibaUzenet == "") {
+        document.getElementById("regisz").style.display = "none";
+        document.getElementById("ghost").style.display = "unset";
+        document.getElementById("nev").innerHTML = userName + " Pontja";
+    }
 }
 
-function resi() {
-    userPoint = 0;
-    computerPoint = 0;
 
-    document.getElementById("koImg").style.borderWidth = "0px";
-    document.getElementById("papirImg").style.borderWidth = "0px";
-    document.getElementById("olloImg").style.borderWidth = "0px";
+function Jatek(playerChoice) {
+    let nev =   document.getElementById("nev-bekeres").value;
 
-    document.getElementById("tunes").style.display = "block";
-    document.getElementById("nyertBlock").style.display = "none";
+    document.getElementById("regisz").style.display = "none"
 
-    document.getElementById("tePont").innerHTML = userPoint;
-    document.getElementById("gepPont").innerHTML = computerPoint;
+    document.getElementById('ghost').style.display = "unset"
+   
+    document.getElementById("ko").style.border = "none";
+    document.getElementById("papir").style.border = "none";
+    document.getElementById("ollo").style.border = "none";
 
-    document.getElementById("nyertes").innerHTML = "----";
-    document.getElementById("nyertes").style.color = "White";
-}
+    document.getElementById("nev").innerHTML = `${nev} Pontja`;
 
-function play(playerChoice) {
-    let valszatsok = ["ko", "papir", "ollo"];
+    let lehetosegek = ["ko", "papir", "ollo"];
     let random = Math.floor(Math.random() * 3);
-    let computerChoice = valszatsok[random];
+    let computerChoice = lehetosegek[random];
 
-    if (computerChoice == "ko") {
-        document.getElementById("gepKep").src = "img/ko.png";
-    } else if (computerChoice == "papir") {
-        document.getElementById("gepKep").src = "img/papir.png";
-    } else if (computerChoice == "ollo") {
-        document.getElementById("gepKep").src = "img/ollo.png";
-    }
+    console.log(nev + ": " + playerChoice);
+    console.log("Gép választása: " + computerChoice);
 
-    document.getElementById("nyertes").style.color = "#ffffff";
-
-    if (
-        playerChoice == "ko" && computerChoice == "ollo" ||
-        playerChoice == "papir" && computerChoice == "ko" ||
-        playerChoice == "ollo" && computerChoice == "papir"
-    ) {
-        userPoint++;
-        document.getElementById("nyertes").innerHTML = `${userNaemff} nyert`;
-    } else if (playerChoice == computerChoice) {
-        document.getElementById("nyertes").innerHTML = "Döntetlen";
-        document.getElementById("nyertes").style.color = "White";
-    } else {
-        computerPoint++;
-        document.getElementById("nyertes").innerHTML = "Gép Nyert";
-        document.getElementById("nyertes").style.color = "White";
-    }
-
-    document.getElementById("koImg").style.borderWidth = "0px";
-    document.getElementById("papirImg").style.borderWidth = "0px";
-    document.getElementById("olloImg").style.borderWidth = "0px";
-
+    
     if (playerChoice == "ko") {
-        document.getElementById("koImg").style.borderWidth = "3px";
-    } else if (playerChoice == "papir") {
-        document.getElementById("papirImg").style.borderWidth = "3px";
-    } else if (playerChoice == "ollo") {
-        document.getElementById("olloImg").style.borderWidth = "3px";
+        document.getElementById("ko").style.border = "3px solid lightblue";
+    } 
+    else if (playerChoice == "papir") {
+        document.getElementById("papir").style.border = "3px solid lightblue";
+    } 
+    else {
+    
+        document.getElementById("ollo").style.border = "3px solid lightblue";
     }
 
-    document.getElementById("tePont").innerHTML = userPoint;
-    document.getElementById("gepPont").innerHTML = computerPoint;
-
-    if (userPoint >= 10 || computerPoint >= 10) {
-        document.getElementById("tunes").style.display = "none";
-        document.getElementById("nyertBlock").style.display = "flex";
-
-        document.getElementById("tePontEnd").innerHTML = userPoint;
-        document.getElementById("gepPontEnd").innerHTML = computerPoint;
-
-        if (userPoint >= 10) {
-            document.getElementById("nyertesSpan").innerHTML = `${userNaemff}`;
-        }
-
-        if (computerPoint >= 10) {
-            document.getElementById("nyertesSpan").innerHTML = "A gép";
-        }
+    
+    if (computerChoice == "ko") {
+        document.getElementById("gep-valasztasa").src = "img/ko.png";
+    } else if (computerChoice == "papir") {
+        document.getElementById("gep-valasztasa").src = "img/papir.png";
+    } else {
+        document.getElementById("gep-valasztasa").src = "img/ollo.png";
     }
+
+    
+    if (playerChoice == computerChoice) {
+        document.getElementById("eredmeny").innerHTML = "Döntetlen";
+    } else if (
+        (computerChoice == "ko" && playerChoice == "ollo") ||
+        (computerChoice == "papir" && playerChoice == "ko") ||
+        (computerChoice == "ollo" && playerChoice == "papir")
+    ) {
+        gepPontja++;
+        document.getElementById("gep-pontja").innerHTML = gepPontja;
+        document.getElementById("eredmeny").innerHTML = "Vesztettél";
+    } else {
+        jatekosPontja++;
+        document.getElementById("jatekos-pontja").innerHTML = jatekosPontja;
+        document.getElementById("eredmeny").innerHTML = "Nyertél";
+    }
+
+   
+    if (gepPontja == 10) {
+        document.getElementById("ko").style.pointerEvents = "none";
+        document.getElementById("papir").style.pointerEvents = "none";
+        document.getElementById("ollo").style.pointerEvents = "none";
+
+        document.getElementById("eredmeny").innerHTML = "Sajnálatosan Vesztettél";
+    } else if (jatekosPontja == 10) {
+        document.getElementById("ko").style.pointerEvents = "none";
+        document.getElementById("papir").style.pointerEvents = "none";
+        document.getElementById("ollo").style.pointerEvents = "none";
+        document.getElementById("eredmeny").innerHTML = "Gratulálok Nyertél!";
+    }
+
+    
+     
+}
+
+function Resi() {
+    jatekosPontja = 0;
+    gepPontja = 0;
+
+    document.getElementById("ko").style.border = "none";
+    document.getElementById("papir").style.border = "none";
+    document.getElementById("ollo").style.border = "none";
+
+    document.getElementById("jatekos-pontja").innerHTML = jatekosPontja;
+    document.getElementById("gep-pontja").innerHTML = gepPontja;
+   
+    document.getElementById("ko").style.pointerEvents = "auto";
+    document.getElementById("papir").style.pointerEvents = "auto";
+    document.getElementById("ollo").style.pointerEvents = "auto";
+
+    document.getElementById("regisz").style.display = "unset"
+
+    document.getElementById('ghost').style.display = "none"
+
 }
