@@ -9,7 +9,7 @@
 <body>
     
     <div class="Full" id="Full">
-        <div id="regisz">
+        <div id="login">
 
             <p >Email cimed  </p>
             <input id="email" >
@@ -20,8 +20,21 @@
             <br>
 
             <button id="start" onclick="Check()">Kezdés</button>
-
+            <p>Még nincs fiokod?</p><button id="regisztalas" onclick="Regiszt('regisztralas')">Regisztrálás</button>
             <p id="hiba"></p>
+        </div>
+            <div id="regiszt">
+
+                <p >Email cimed  </p>
+                <input id="email" >
+            
+                <p>Felhasználó neved: </p>
+                <input id="nev-bekeres">
+
+                <button id="regisztralas" onclick="Regiszt()">Regisztrálás</button>
+                <p id="hiba"></p>
+            
+            </div>
 
        </div>
 

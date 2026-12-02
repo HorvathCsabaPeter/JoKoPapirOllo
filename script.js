@@ -4,7 +4,7 @@ document.getElementById("ollo").style.border = "none";
 
 let jatekosPontja = 0;
 let gepPontja = 0;
-
+let nyeresSzam = 0;
 
 const ABC = [
     "a", "á", "b", "c", "d", "e", "é",
@@ -14,10 +14,75 @@ const ABC = [
     "x", "y", "z"
 ]
 
+let felhasznalo= ["szuperadmin", "superadmin@admin.hu"]
+
+
+function Regiszt(){
+
+    document.getElementById('login').style.display = "none"
+    document.getElementById('regiszt').style.display = "unset"
+    
+    let hibaUzenet = "";
+    let email = document.getElementById("email").value.trim();
+
+    let userName = document.getElementById("nev-bekeres").value.trim();
+
+    let kukacHelye = -1;
+    let pontHelye = -1;
+    let magyarAbeceBetu = false;
+
+    for (let i = 0; i < email.length; i++) {
+        if (email[i] == "@") {
+            kukacHelye = i;
+        }
+        if (email[i] == ".") {
+            pontHelye = i;
+        }
+    }
+
+    if (kukacHelye == -1 || pontHelye == -1) {
+        hibaUzenet += "Ez nem egy email!<br>";
+    } else if (pontHelye < kukacHelye || pontHelye == kukacHelye + 1) {
+        hibaUzenet += "Nem jó az email sorrend!<br>";
+    }
+
+    if (userName.length < 8 || userName.length > 20) {
+        hibaUzenet += "A felhasználónév 8-20 karakter lehet!<br>";
+    }
+
+    for (let g = 0; g < userName.length; g++) {
+        if (!ABC.includes(userName[g].toLowerCase())) {
+            magyarAbeceBetu = true;
+        }
+    }
+
+    if (magyarAbeceBetu) {
+        hibaUzenet += "A felhasználónév karakterei nem megfelelőek!<br>";
+    }
+
+    document.getElementById("hiba").innerHTML = hibaUzenet;
+
+    if (hibaUzenet == "") {
+        
+        document.getElementById('email').value += felhasznalo
+    
+    
+            console.log(felhasznalo)
+    }
+
+    
+    
+
+}
+
+
+
+
 
 function Check() {
     let hibaUzenet = "";
     let email = document.getElementById("email").value.trim();
+
     let userName = document.getElementById("nev-bekeres").value.trim();
 
     let kukacHelye = -1;
@@ -119,6 +184,7 @@ function Jatek(playerChoice) {
         jatekosPontja++;
         document.getElementById("jatekos-pontja").innerHTML = jatekosPontja;
         document.getElementById("eredmeny").innerHTML = "Nyertél";
+        nyeresSzam++;
     }
 
    
@@ -133,6 +199,7 @@ function Jatek(playerChoice) {
         document.getElementById("papir").style.pointerEvents = "none";
         document.getElementById("ollo").style.pointerEvents = "none";
         document.getElementById("eredmeny").innerHTML = "Gratulálok Nyertél!";
+        nyeresSzam++;
     }
 
     
@@ -142,6 +209,7 @@ function Jatek(playerChoice) {
 function Resi() {
     jatekosPontja = 0;
     gepPontja = 0;
+    nyeresSzam = 0;
 
     document.getElementById("ko").style.border = "none";
     document.getElementById("papir").style.border = "none";
