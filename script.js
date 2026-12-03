@@ -64,10 +64,14 @@ function Regiszt(){
 
     if (hibaUzenet == "") {
         
-        document.getElementById('email').value += felhasznalo
+        let email= document.getElementById('email').value 
+        let felhasznaloNev = document.getElementById('nev-bekeres').value
+
+        felhasznalo += felhasznaloNev
+        felhasznalo += email 
     
     
-            console.log(felhasznalo)
+            
     }
 
     
@@ -80,51 +84,56 @@ function Regiszt(){
 
 
 function Check() {
-    let hibaUzenet = "";
-    let email = document.getElementById("email").value.trim();
+    try {
+        let hibaUzenet = "";
+        let email = document.getElementById("email").value.trim();
 
-    let userName = document.getElementById("nev-bekeres").value.trim();
+        let userName = document.getElementById("nev-bekeres").value.trim();
 
-    let kukacHelye = -1;
-    let pontHelye = -1;
-    let magyarAbeceBetu = false;
+        let kukacHelye = -1;
+        let pontHelye = -1;
+        let magyarAbeceBetu = false;
 
-    for (let i = 0; i < email.length; i++) {
-        if (email[i] == "@") {
-            kukacHelye = i;
+        for (let i = 0; i < email.length; i++) {
+            if (email[i] == "@") {
+                kukacHelye = i;
+            }
+            if (email[i] == ".") {
+                pontHelye = i;
+            }
         }
-        if (email[i] == ".") {
-            pontHelye = i;
+
+        if (kukacHelye == -1 || pontHelye == -1) {
+            throw "Ez nem egy email!<br>";
+        } else if (pontHelye < kukacHelye || pontHelye == kukacHelye + 1) {
+            hibaUzenet += "Nem jó az email sorrend!<br>";
         }
-    }
 
-    if (kukacHelye == -1 || pontHelye == -1) {
-        hibaUzenet += "Ez nem egy email!<br>";
-    } else if (pontHelye < kukacHelye || pontHelye == kukacHelye + 1) {
-        hibaUzenet += "Nem jó az email sorrend!<br>";
-    }
-
-    if (userName.length < 8 || userName.length > 20) {
-        hibaUzenet += "A felhasználónév 8-20 karakter lehet!<br>";
-    }
-
-    for (let g = 0; g < userName.length; g++) {
-        if (!ABC.includes(userName[g].toLowerCase())) {
-            magyarAbeceBetu = true;
+        if (userName.length < 8 || userName.length > 20) {
+            hibaUzenet += "A felhasználónév 8-20 karakter lehet!<br>";
         }
-    }
 
-    if (magyarAbeceBetu) {
-        hibaUzenet += "A felhasználónév karakterei nem megfelelőek!<br>";
-    }
+        for (let g = 0; g < userName.length; g++) {
+            if (!ABC.includes(userName[g].toLowerCase())) {
+                magyarAbeceBetu = true;
+            }
+        }
 
-    document.getElementById("hiba").innerHTML = hibaUzenet;
+        if (magyarAbeceBetu) {
+            hibaUzenet += "A felhasználónév karakterei nem megfelelőek!<br>";
+        }
 
-    if (hibaUzenet == "") {
-        document.getElementById("regisz").style.display = "none";
-        document.getElementById("ghost").style.display = "unset";
-        document.getElementById("nev").innerHTML = userName + " Pontja";
-    }
+        document.getElementById("hiba").innerHTML = hibaUzenet;
+
+        if (hibaUzenet == "") {
+            document.getElementById("regisz").style.display = "none";
+            document.getElementById("ghost").style.display = "unset";
+            document.getElementById("nev").innerHTML = userName + " Pontja";
+        }
+        } catch (error) {
+            message.innerHTML = "Error: " + err + ".";
+        }
+        
 }
 
 
