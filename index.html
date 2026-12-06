@@ -9,75 +9,62 @@
 <body>
     
     <div class="Full" id="Full">
+        
         <div id="login">
-
-            <p >Email cimed  </p>
-            <input id="email" >
+            <h2>Bejelentkezés</h2>
+            <p>Email címed:</p>
+            <input id="email" type="email">
             
-            <p>Felhasználó neved: </p>
-            <input id="nev-bekeres">
+            <p>Felhasználóneved:</p>
+            <input id="nev-bekeres" type="text">
 
-            <br>
-
+            <br><br>
             <button id="start" onclick="Check()">Kezdés</button>
-            <p>Még nincs fiokod?</p><button id="regisztalas" onclick="Regiszt('regisztralas')">Regisztrálás</button>
-            <p id="hiba"></p>
+            <p>Még nincs fiókod?</p>
+            <button id="regisztalas" onclick="RegisztMegnyit()">Regisztrálás</button>
+            <p id="hiba" style="color: red;"></p>
         </div>
-           
 
-            <div id="regiszt">
-
-            <p >Email cimed  </p>
-            <input id="email" >
+        
+        <div id="regiszt" style="display: none;">
+            <h2>Regisztráció</h2>
+            <p>Email címed:</p>
+            <input id="reg-email" type="email">
             
-            <p>Felhasználó neved: </p>
-            <input id="nev-bekeres">
+            <p>Felhasználóneved:</p>
+            <input id="reg-nev-bekeres" type="text">
 
-            <br>
-
-            <button id="start" onclick="Regiszt()">Regisztrálás</button>
-           
-            <p id="hiba"></p>
-            
-            </div>
-
-       </div>
-
-
-
-            <div id="ghost">
-                <h2>Válassz!</h2>
-
-                <div class="valasztasok" id="valasztasok">
-
-                    <img id="ko" src="./Images/ko.png" onclick="Jatek('ko')">
-                    <img id="papir" src="./Images/papir.png" onclick="Jatek('papir')">
-                    <img id="ollo" src="./Images/ollo.png" onclick="Jatek('ollo')">
-
-                </div>
-
-
-                <h2>Gép Választása</h2>
-                <img id="gep-valasztasa" src="" onclick="Jatek('gep-valasztasa')">
-
-                <h2 id="eredmeny" onclick="Jatek('eredmeny')">-------</h2>
-
-                <p id="nev" onclick="Jatek('nev')"></p>
-                <p id="jatekos-pontja" onclick="Jatek('jatekos-pontja')">0</p>
-
-                <p>Gép Pontja</p>
-                <p id="gep-pontja" onclick="Jatek('gep-pontja')" >0</p>
-
-            
-                <button id="resi" onclick="Resi('resi')">Újrainditás</button>
-
-
-                </div>
+            <br><br>
+            <button id="reg-gomb" onclick="Regiszt()">Fiók létrehozása</button>
+            <button id="vissza-gomb" onclick="LoginMegnyit()">Vissza a belépéshez</button>
+            <p id="reg-hiba" style="color: red;"></p>
+        </div>
     </div>
-    
+
+   
+    <div id="ghost" style="display: none;">
+        <h2>Válassz!</h2>
+
+        <div class="valasztasok" id="valasztasok">
+            <img id="ko" src="./Images/ko.png" onclick="Jatek('ko')">
+            <img id="papir" src="./Images/papir.png" onclick="Jatek('papir')">
+            <img id="ollo" src="./Images/ollo.png" onclick="Jatek('ollo')">
+        </div>
+
+        <h2>Gép Választása</h2>
+        <img id="gep-valasztasa" src="">
+
+        <h2 id="eredmeny">-------</h2>
+
+        <p id="nev"></p>
+        <p id="jatekos-pontja">0</p>
+
+        <p>Gép Pontja</p>
+        <p id="gep-pontja">0</p>
+
+        <button id="resi" onclick="Resi()">Újraindítás</button>
+    </div>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
