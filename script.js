@@ -18,6 +18,7 @@ const ABC = [
 
 let felhasznalok = [
     { nev: "szuperadmin", email: "superadmin@admin.hu" }
+
 ];
 
 
@@ -76,6 +77,35 @@ function AdatEllenorzes(email, userName) {
 
 
 function Regiszt() {
+    let regHibaUz = ""
+   let felhasznaloNev = document.getElementById('reg-nev-bekeres').value.trim()
+
+   let felhasznaloEmail = document.getElementById('reg-email').value.trim()
+
+   if(felhasznalok.includes(felhasznaloNev) ){
+     regHibaUz += "Ezzel a felhasznaló névvel már regisztráltak"
+
+   }
+   else if(felhasznalok.includes(felhasznaloEmail)){
+    regHibaUz += "Ezzel a E-mail cimmel már regisztráltak"
+   }
+   else{
+
+    felhasznalok.push(
+         felhasznaloNev ,
+         felhasznaloEmail
+    )
+    
+
+
+    
+
+}
+   console.log(felhasznalok)
+
+   return felhasznalok
+
+   
    
     
 }
@@ -103,15 +133,18 @@ function Check() {
         }
     }
 
-    if (talalat) {
+    if (talalat ) {
         hibaElem.innerHTML = "";
         aktualisJatekos = userName;
         document.getElementById("login").style.display = "none";
         document.getElementById("regiszt").style.display = "none";
         document.getElementById("ghost").style.display = "block";
         document.getElementById("nev").innerHTML = aktualisJatekos + " Pontja";
+
+        
     } else {
         hibaElem.innerHTML = "Hibás felhasználónév vagy email cím! Ha még nincs fiókod, regisztrálj.";
+        
     }
 }
 
