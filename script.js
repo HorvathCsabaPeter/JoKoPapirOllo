@@ -77,23 +77,33 @@ function AdatEllenorzes(email, userName) {
 
 
 function Regiszt() {
-    let regHibaUz = ""
+    let regHibaUzenet = document.getElementById("reg-hiba");
+
+    
+    
    let felhasznaloNev = document.getElementById('reg-nev-bekeres').value.trim()
 
    let felhasznaloEmail = document.getElementById('reg-email').value.trim()
 
-   if(felhasznalok.includes(felhasznaloNev) ){
-     regHibaUz += "Ezzel a felhasznaló névvel már regisztráltak"
+   
+   if(felhasznalok.includes(felhasznaloNev )){
+     regHibaUzenet.innerHTML = "Ezzel a felhasznaló névvel már regisztráltak"
 
    }
    else if(felhasznalok.includes(felhasznaloEmail)){
-    regHibaUz += "Ezzel a E-mail cimmel már regisztráltak"
+    regHibaUzenet.innerHTML = "Ezzel a E-mail cimmel már regisztráltak"
    }
    else{
 
-    felhasznalok.push(
-         felhasznaloNev ,
-         felhasznaloEmail
+    felhasznalok.push({
+
+        nev:felhasznaloNev,
+        email:felhasznaloEmail
+
+
+    }
+
+        
     )
     
 
@@ -129,6 +139,13 @@ function Check() {
     for (let i = 0; i < felhasznalok.length; i++) {
         if (felhasznalok[i].nev == userName && felhasznalok[i].email == email) {
             talalat = true;
+           console.log("sikeresen bejelenkezett")
+           document.getElementById("reg-hiba").innerHTML = "";
+            document.getElementById("regiszt").style.display = "none";
+            document.getElementById("login").style.display = "none";
+            document.getElementById("ghost").style.display = "unset";
+
+           
             break;
         }
     }
