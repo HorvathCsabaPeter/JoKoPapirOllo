@@ -9,37 +9,37 @@
 <body>
     
     <div class="Full" id="Full">
-        
-        <div id="login">
-            <h2>Bejelentkezés</h2>
-            <p>Email címed:</p>
-            <input id="email" type="email">
-            
-            <p>Felhasználóneved:</p>
-            <input id="nev-bekeres" type="text">
+        <div id="login-regiszt">
+            <div id="login">
+                <h2>Bejelentkezés</h2>
+                <p>Email címed:</p>
+                <input id="email" type="email">
+                
+                <p>Felhasználóneved:</p>
+                <input id="nev-bekeres" type="text">
 
-            <br><br>
-            <button id="start" onclick="Check()">Kezdés</button>
-            <p>Még nincs fiókod?</p>
-            <button id="regisztalas" onclick="RegisztMegnyit()">Regisztrálás</button>
-            <p id="hiba" style="color: red;"></p>
-        </div>
-
-        
-        <div id="regiszt" style="display: none;">
-            <h2>Regisztráció</h2>
-            <p>Email címed:</p>
-            <input id="reg-email" type="email">
-            
-            <p>Felhasználó neved:</p>
-            <input id="reg-nev-bekeres" type="text">
-
-            <br><br>
-            <button id="reg-gomb" onclick="Regiszt()">Fiók létrehozása</button>
-            <button id="vissza-gomb" onclick="LoginMegnyit()">Vissza a belépéshez</button>
-            <p id="reg-hiba" style="color: red;"></p>
+                <br><br>
+                <button id="start" onclick="Check()">Kezdés</button>
+                <p>Még nincs fiókod?</p>
+                <button id="regisztalas" onclick="RegisztMegnyit()">Regisztrálás</button>
+                <p id="hiba" style="color: red;"></p>
+            </div>
 
             
+            <div id="regiszt" style="display: none;">
+                <h2>Regisztráció</h2>
+                <p>Email címed:</p>
+                <input id="reg-email" type="email">
+                
+                <p>Felhasználó neved:</p>
+                <input id="reg-nev-bekeres" type="text">
+
+                <br><br>
+                <button id="reg-gomb" onclick="Regiszt()">Fiók létrehozása</button>
+                <button id="vissza-gomb" onclick="LoginMegnyit()">Vissza a belépéshez</button>
+                <p id="reg-hiba" style="color: red;"></p>
+
+           </div>
         </div>
     </div>
 
@@ -64,7 +64,7 @@
         <p>Gép Pontja</p>
         <p id="gep-pontja">0</p>
 
-        <button id="resi" onclick="Resi()">Újraindítás</button>
+        <button id="resi" onclick="Resi()">Új játszma</button>
     </div>
 
     <script src="script.js"></script>

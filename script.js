@@ -4,7 +4,7 @@ document.getElementById("ollo").style.border = "none";
 
 let jatekosPontja = 0;
 let gepPontja = 0;
-let nyeresSzam = 0;
+
 let aktualisJatekos = "";
 
 const ABC = [
@@ -17,7 +17,7 @@ const ABC = [
 
 
 let felhasznalok = [
-    { nev: "szuperadmin", email: "superadmin@admin.hu" }
+    { nev: "szuperadmin", email: "superadmin@admin.hu" , nyeresszam: 0}
 
 ];
 
@@ -155,6 +155,8 @@ function Check() {
         aktualisJatekos = userName;
         document.getElementById("login").style.display = "none";
         document.getElementById("regiszt").style.display = "none";
+        document.getElementById("login-regiszt").style.display = "none";
+
         document.getElementById("ghost").style.display = "block";
         document.getElementById("nev").innerHTML = aktualisJatekos + " Pontja";
 
@@ -207,7 +209,7 @@ function Jatek(playerChoice) {
         jatekosPontja++;
         document.getElementById("jatekos-pontja").innerHTML = jatekosPontja;
         document.getElementById("eredmeny").innerHTML = "Nyertél";
-        nyeresSzam++;
+        
     }
 
     if (gepPontja == 10) {
@@ -220,15 +222,33 @@ function Jatek(playerChoice) {
         document.getElementById("papir").style.pointerEvents = "none";
         document.getElementById("ollo").style.pointerEvents = "none";
         document.getElementById("eredmeny").innerHTML = "Gratulálok Nyertél!";
-        nyeresSzam++;
+        
     }
 }
 
 
 function Resi() {
+   let nyeresSzam
+     if (gepPontja == 10) {
+        document.getElementById("ko").style.pointerEvents = "none";
+        document.getElementById("papir").style.pointerEvents = "none";
+        document.getElementById("ollo").style.pointerEvents = "none";
+        document.getElementById("eredmeny").innerHTML = "Sajnálatosan Vesztettél";
+    } else if (jatekosPontja == 10) {
+        document.getElementById("ko").style.pointerEvents = "none";
+        document.getElementById("papir").style.pointerEvents = "none";
+        document.getElementById("ollo").style.pointerEvents = "none";
+        document.getElementById("eredmeny").innerHTML = "Gratulálok Nyertél!";
+        nyeresSzam++;
+    }
+
+
+
+
     jatekosPontja = 0;
     gepPontja = 0;
-    nyeresSzam = 0;
+    
+   
 
     document.getElementById("ko").style.border = "none";
     document.getElementById("papir").style.border = "none";
@@ -242,6 +262,8 @@ function Resi() {
     document.getElementById("papir").style.pointerEvents = "auto";
     document.getElementById("ollo").style.pointerEvents = "auto";
 
-    document.getElementById("ghost").style.display = "none";
-    document.getElementById("login").style.display = "block";
+    
+
+    console.log(nyeresSzam)
+
 }
