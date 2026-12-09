@@ -1,269 +1,221 @@
-document.getElementById("ko").style.border = "none";
-document.getElementById("papir").style.border = "none";
-document.getElementById("ollo").style.border = "none";
+const Rform = document.getElementById("Rform")
+const Lform = document.getElementById("Lform")
 
-let jatekosPontja = 0;
-let gepPontja = 0;
-
-let aktualisJatekos = "";
-
-const ABC = [
-    "a", "á", "b", "c", "d", "e", "é",
-    "f", "g", "h", "i", "í", "j", "k", "l",
-    "m", "n", "o", "ó", "ö", "ő", "p", "q", "r",
-    "s", "t", "u", "ú", "ü", "ű", "v", "w",
-    "x", "y", "z"
-];
-
+let jatekosPontja = 0
+let gepPontja = 0
+let aktualisJatekos = ""
 
 let felhasznalok = [
-    { nev: "szuperadmin", email: "superadmin@admin.hu" , nyeresszam: 0}
+    { nev: "superadmin", email: "superadmin@admin.hu", nyeresszam: 0 }
+]
 
-];
+const nemBetuk = [
+    "0", "1", "2", "3", "4", "5", "6", "7", "8", "9",
+    " ", ".", ",", ";", ":", "!", "?", "-", "_", "/", "\\", "|",
+    "@", "#", "$", "%", "^", "&", "*", "(", ")", "+", "=",
+    "[", "]", "{", "}", "<", ">", "'", "\"", "`", "~"
+]
 
+document.getElementById("regSubmitBtn").onclick = function () {
+    const emailInput = document.getElementById("reg-email")
+    const usernameInput = document.getElementById("reg-username")
+    const errorEmail = document.getElementById("reg-errorEmail")
+    const errorUsername = document.getElementById("reg-errorUsername")
+    const submitBtn = document.getElementById("regSubmitBtn")
 
-function RegisztMegnyit() {
-    document.getElementById("hiba").innerHTML = "";
-    document.getElementById("reg-hiba").innerHTML = "";
-    document.getElementById("login").style.display = "none";
-    document.getElementById("regiszt").style.display = "block";
-}
+    const email = emailInput.value.trim()
+    const username = usernameInput.value.trim()
 
+    errorEmail.innerText = ""
+    errorUsername.innerText = ""
+    emailInput.style.border = ""
+    usernameInput.style.border = ""
 
-function LoginMegnyit() {
-    document.getElementById("reg-hiba").innerHTML = "";
-    document.getElementById("regiszt").style.display = "none";
-    document.getElementById("login").style.display = "block";
-}
+    let hibaVan = false
 
+    const kukacIndex = email.indexOf("@")
+    const utolsoPontIndex = email.lastIndexOf(".")
 
-function AdatEllenorzes(email, userName) {
-    let hibaUzenet = "";
-    let kukacHelye = -1;
-    let pontHelye = -1;
-    let rosszKarakter = false;
+    if (email === "") {
+        errorEmail.innerText = "Hiba: Add meg az email címed!"
+        emailInput.style.border = "2px solid red"
+        hibaVan = true
+    } else if (
+        kukacIndex < 1 ||
+        utolsoPontIndex < kukacIndex + 2 ||
+        utolsoPontIndex === email.length - 1
+    ) {
+        errorEmail.innerText = "Hiba: Nem megfelelő email formátum!"
+        emailInput.style.border = "2px solid red"
+        hibaVan = true
+    }
 
-    for (let i = 0; i < email.length; i++) {
-        if (email[i] == "@") {
-            kukacHelye = i;
+    let vanTiltottKarakter = false
+    for (let i = 0; i < nemBetuk.length; i++) {
+        if (username.includes(nemBetuk[i])) {
+            vanTiltottKarakter = true
+            break
         }
-        if (email[i] == ".") {
-            pontHelye = i;
+    }
+
+    if (username === "") {
+        errorUsername.innerText = "Hiba: Add meg a neved!"
+        usernameInput.style.border = "2px solid red"
+        hibaVan = true
+    } else if (vanTiltottKarakter) {
+        errorUsername.innerText = "Hiba: Nem megfelelő felhasználói név"
+        usernameInput.style.border = "2px solid red"
+        hibaVan = true
+    }
+
+    if (!hibaVan) {
+        let marRegisztralt = false
+        for (let i = 0; i < felhasznalok.length; i++) {
+            if (
+                felhasznalok[i].email === email ||
+                felhasznalok[i].nev === username
+            ) {
+                marRegisztralt = true
+                break
+            }
+        }
+
+        if (marRegisztralt) {
+            errorEmail.innerText = "Már regisztrált!"
+            errorUsername.innerText = "Már regisztrált!"
+            emailInput.style.border = "2px solid red"
+            usernameInput.style.border = "2px solid red"
+            hibaVan = true
         }
     }
 
-    if (kukacHelye == -1 || pontHelye == -1) {
-        hibaUzenet += "Ez nem egy email!<br>";
-    } else if (pontHelye < kukacHelye || pontHelye == kukacHelye + 1) {
-        hibaUzenet += "Nem jó az email sorrend!<br>";
+    if (!hibaVan) {
+        felhasznalok.push({ nev: username, email: email, nyeresszam: 0 })
+        aktualisJatekos = username
+        submitBtn.style.backgroundColor = "green"
+        submitBtn.style.color = "white"
+        emailInput.disabled = true
+        usernameInput.disabled = true
+        submitBtn.innerText = `Fiók létrehozva ${username} néven.`
     }
-
-    if (userName.length < 8 || userName.length > 20) {
-        hibaUzenet += "A felhasználónév 8-20 karakter lehet!<br>";
-    }
-
-    for (let g = 0; g < userName.length; g++) {
-        if (!ABC.includes(userName[g].toLowerCase())) {
-            rosszKarakter = true;
-        }
-    }
-
-    if (rosszKarakter) {
-        hibaUzenet += "A felhasználónév karakterei nem megfelelőek! (Csak a magyar ABC betűi használhatók)<br>";
-    }
-
-    return hibaUzenet;
 }
 
-
-function Regiszt() {
-    let regHibaUzenet = document.getElementById("reg-hiba");
-
-    
-    
-   let felhasznaloNev = document.getElementById('reg-nev-bekeres').value.trim()
-
-   let felhasznaloEmail = document.getElementById('reg-email').value.trim()
-
-   
-   if(felhasznalok.includes(felhasznaloNev )){
-     regHibaUzenet.innerHTML = "Ezzel a felhasznaló névvel már regisztráltak"
-
-   }
-   else if(felhasznalok.includes(felhasznaloEmail)){
-    regHibaUzenet.innerHTML = "Ezzel a E-mail cimmel már regisztráltak"
-   }
-   else{
-
-    felhasznalok.push({
-
-        nev:felhasznaloNev,
-        email:felhasznaloEmail
-
-
-    }
-
-        
-    )
-    
-
-
-    
-
-}
-   console.log(felhasznalok)
-
-   return felhasznalok
-
-   
-   
-    
+document.getElementById("Rlogin").onclick = function () {
+    Lform.style.display = "block"
+    Rform.style.display = "none"
 }
 
+document.getElementById("Llogin").onclick = function () {
+    Lform.style.display = "none"
+    Rform.style.display = "block"
+}
 
-function Check() {
-    let email = document.getElementById("email").value.trim();
-    let userName = document.getElementById("nev-bekeres").value.trim();
-    let hibaElem = document.getElementById("hiba");
+document.getElementById("logSubmitBtn").onclick = function () {
+    const errorEmail = document.getElementById("log-errorEmail")
+    const errorUsername = document.getElementById("log-errorUsername")
+    const usernameInput = document.getElementById("log-username")
+    const emailInput = document.getElementById("log-email")
 
-    hibaElem.style.color = "red";
-    let hibaUzenet = AdatEllenorzes(email, userName);
+    const email = emailInput.value.trim()
+    const username = usernameInput.value.trim()
 
-    if (hibaUzenet != "") {
-        hibaElem.innerHTML = hibaUzenet;
-        return;
-    }
+    errorEmail.innerText = ""
+    errorUsername.innerText = ""
+    emailInput.style.border = ""
+    usernameInput.style.border = ""
 
-    
-    let talalat = false;
+    let talalat = null
+
     for (let i = 0; i < felhasznalok.length; i++) {
-        if (felhasznalok[i].nev == userName && felhasznalok[i].email == email) {
-            talalat = true;
-           console.log("sikeresen bejelenkezett")
-           document.getElementById("reg-hiba").innerHTML = "";
-            document.getElementById("regiszt").style.display = "none";
-            document.getElementById("login").style.display = "none";
-            document.getElementById("ghost").style.display = "unset";
-
-           
-            break;
+        if (
+            felhasznalok[i].nev === username &&
+            felhasznalok[i].email === email
+        ) {
+            talalat = felhasznalok[i]
+            break
         }
     }
 
-    if (talalat ) {
-        hibaElem.innerHTML = "";
-        aktualisJatekos = userName;
-        document.getElementById("login").style.display = "none";
-        document.getElementById("regiszt").style.display = "none";
-        document.getElementById("login-regiszt").style.display = "none";
-
-        document.getElementById("ghost").style.display = "block";
-        document.getElementById("nev").innerHTML = aktualisJatekos + " Pontja";
-
-        
+    if (talalat !== null) {
+        aktualisJatekos = talalat.nev
+        document.getElementById("nev").innerText = `${aktualisJatekos} Pontja`
+        document.getElementById("ghost").style.display = "flex"
+        Lform.style.display = "none"
+        Rform.style.display = "none"
     } else {
-        hibaElem.innerHTML = "Hibás felhasználónév vagy email cím! Ha még nincs fiókod, regisztrálj.";
-        
+        errorEmail.innerText = "Helytelen email cím vagy felhasználónév!"
+        errorUsername.innerText = "Helytelen email cím vagy felhasználónév!"
+        emailInput.style.border = "2px solid red"
+        usernameInput.style.border = "2px solid red"
     }
 }
-
 
 function Jatek(playerChoice) {
-    document.getElementById("ko").style.border = "none";
-    document.getElementById("papir").style.border = "none";
-    document.getElementById("ollo").style.border = "none";
+    document.getElementById("ko").style.border = "none"
+    document.getElementById("papir").style.border = "none"
+    document.getElementById("ollo").style.border = "none"
 
-    document.getElementById("nev").innerHTML = `${aktualisJatekos} Pontja`;
+    document.getElementById("nev").innerText = `${aktualisJatekos} Pontja`
 
-    let lehetosegek = ["ko", "papir", "ollo"];
-    let random = Math.floor(Math.random() * 3);
-    let computerChoice = lehetosegek[random];
+    let lehetosegek = ["ko", "papir", "ollo"]
+    let random = Math.floor(Math.random() * 3)
+    let computerChoice = lehetosegek[random]
 
-    if (playerChoice == "ko") {
-        document.getElementById("ko").style.border = "3px solid lightblue";
-    } else if (playerChoice == "papir") {
-        document.getElementById("papir").style.border = "3px solid lightblue";
-    } else {
-        document.getElementById("ollo").style.border = "3px solid lightblue";
-    }
+    document.getElementById(playerChoice).style.border = "3px solid lightblue"
+    document.getElementById("gep-valasztasa").src = `./Images/${computerChoice}.png`
 
-    if (computerChoice == "ko") {
-        document.getElementById("gep-valasztasa").src = "./Images/ko.png";
-    } else if (computerChoice == "papir") {
-        document.getElementById("gep-valasztasa").src = "./Images/papir.png";
-    } else {
-        document.getElementById("gep-valasztasa").src = "./Images/ollo.png";
-    }
-
-    if (playerChoice == computerChoice) {
-        document.getElementById("eredmeny").innerHTML = "Döntetlen";
+    if (playerChoice === computerChoice) {
+        document.getElementById("eredmeny").innerText = "Döntetlen"
     } else if (
-        (computerChoice == "ko" && playerChoice == "ollo") ||
-        (computerChoice == "papir" && playerChoice == "ko") ||
-        (computerChoice == "ollo" && playerChoice == "papir")
+        (computerChoice === "ko" && playerChoice === "ollo") ||
+        (computerChoice === "papir" && playerChoice === "ko") ||
+        (computerChoice === "ollo" && playerChoice === "papir")
     ) {
-        gepPontja++;
-        document.getElementById("gep-pontja").innerHTML = gepPontja;
-        document.getElementById("eredmeny").innerHTML = "Vesztettél";
+        gepPontja++
+        document.getElementById("gep-pontja").innerText = gepPontja
+        document.getElementById("eredmeny").innerText = "Vesztettél"
     } else {
-        jatekosPontja++;
-        document.getElementById("jatekos-pontja").innerHTML = jatekosPontja;
-        document.getElementById("eredmeny").innerHTML = "Nyertél";
-        
+        jatekosPontja++
+        document.getElementById("jatekos-pontja").innerText = jatekosPontja
+        document.getElementById("eredmeny").innerText = "Nyertél"
     }
 
-    if (gepPontja == 10) {
-        document.getElementById("ko").style.pointerEvents = "none";
-        document.getElementById("papir").style.pointerEvents = "none";
-        document.getElementById("ollo").style.pointerEvents = "none";
-        document.getElementById("eredmeny").innerHTML = "Sajnálatosan Vesztettél";
-    } else if (jatekosPontja == 10) {
-        document.getElementById("ko").style.pointerEvents = "none";
-        document.getElementById("papir").style.pointerEvents = "none";
-        document.getElementById("ollo").style.pointerEvents = "none";
-        document.getElementById("eredmeny").innerHTML = "Gratulálok Nyertél!";
-        
+    if (gepPontja === 10 || jatekosPontja === 10) {
+        document.getElementById("ko").style.pointerEvents = "none"
+        document.getElementById("papir").style.pointerEvents = "none"
+        document.getElementById("ollo").style.pointerEvents = "none"
+
+        if (gepPontja === 10) {
+            document.getElementById("eredmeny").innerText = "Vesztettél"
+        } else {
+            document.getElementById("eredmeny").innerText = "Gratulálok Nyertél!"
+
+            for (let i = 0; i < felhasznalok.length; i++) {
+                if (felhasznalok[i].nev === aktualisJatekos) {
+                    felhasznalok[i].nyeresszam += 1
+                    document.getElementById("nyeresek-szama").innerText = `Győzelmek: ${felhasznalok[i].nyeresszam}`
+                    console.table(felhasznalok)
+                    break
+                }
+            }
+        }
     }
 }
 
-
 function Resi() {
-   let nyeresSzam
-     if (gepPontja == 10) {
-        document.getElementById("ko").style.pointerEvents = "none";
-        document.getElementById("papir").style.pointerEvents = "none";
-        document.getElementById("ollo").style.pointerEvents = "none";
-        document.getElementById("eredmeny").innerHTML = "Sajnálatosan Vesztettél";
-    } else if (jatekosPontja == 10) {
-        document.getElementById("ko").style.pointerEvents = "none";
-        document.getElementById("papir").style.pointerEvents = "none";
-        document.getElementById("ollo").style.pointerEvents = "none";
-        document.getElementById("eredmeny").innerHTML = "Gratulálok Nyertél!";
-        nyeresSzam++;
-    }
+    jatekosPontja = 0
+    gepPontja = 0
 
+    document.getElementById("ko").style.border = "none"
+    document.getElementById("papir").style.border = "none"
+    document.getElementById("ollo").style.border = "none"
+    document.getElementById("gep-valasztasa").src = ""
 
+    document.getElementById("jatekos-pontja").innerText = jatekosPontja
+    document.getElementById("gep-pontja").innerText = gepPontja
+    document.getElementById("eredmeny").innerText = "-------"
 
-
-    jatekosPontja = 0;
-    gepPontja = 0;
-    
-   
-
-    document.getElementById("ko").style.border = "none";
-    document.getElementById("papir").style.border = "none";
-    document.getElementById("ollo").style.border = "none";
-
-    document.getElementById("jatekos-pontja").innerHTML = jatekosPontja;
-    document.getElementById("gep-pontja").innerHTML = gepPontja;
-    document.getElementById("eredmeny").innerHTML = "-------";
-
-    document.getElementById("ko").style.pointerEvents = "auto";
-    document.getElementById("papir").style.pointerEvents = "auto";
-    document.getElementById("ollo").style.pointerEvents = "auto";
-
-    
-
-    console.log(nyeresSzam)
-
+    document.getElementById("ko").style.pointerEvents = "auto"
+    document.getElementById("papir").style.pointerEvents = "auto"
+    document.getElementById("ollo").style.pointerEvents = "auto"
 }

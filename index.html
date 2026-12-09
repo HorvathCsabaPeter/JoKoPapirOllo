@@ -7,43 +7,52 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <div class="Full" id="Full">
-        <div id="login-regiszt">
-            <div id="login">
-                <h2>Bejelentkezés</h2>
-                <p>Email címed:</p>
-                <input id="email" type="email">
-                
-                <p>Felhasználóneved:</p>
-                <input id="nev-bekeres" type="text">
 
-                <br><br>
-                <button id="start" onclick="Check()">Kezdés</button>
-                <p>Még nincs fiókod?</p>
-                <button id="regisztalas" onclick="RegisztMegnyit()">Regisztrálás</button>
-                <p id="hiba" style="color: red;"></p>
+    <div class="container" id="Full">
+
+        <form class="reg-form" id="Rform" action="/" novalidate>
+            <h1>Regisztráció</h1>
+            <div class="input-control">
+                <label for="reg-email">Email</label>
+                <input id="reg-email" name="email" type="text">
+                <p id="reg-errorEmail" style="color: red; margin-top: 0;"></p>
+
+                <label for="reg-username">Neved</label>
+                <input id="reg-username" name="username" type="text">
+                <p class="error" id="reg-errorUsername" style="color: red;"></p>
             </div>
 
-            
-            <div id="regiszt" style="display: none;">
-                <h2>Regisztráció</h2>
-                <p>Email címed:</p>
-                <input id="reg-email" type="email">
-                
-                <p>Felhasználó neved:</p>
-                <input id="reg-nev-bekeres" type="text">
+            <button id="regSubmitBtn" type="button">Fiók létrehozása</button>
 
-                <br><br>
-                <button id="reg-gomb" onclick="Regiszt()">Fiók létrehozása</button>
-                <button id="vissza-gomb" onclick="LoginMegnyit()">Vissza a belépéshez</button>
-                <p id="reg-hiba" style="color: red;"></p>
+            <div class="text">
+                <p>Van már fiókja?</p>
+                <button id="Rlogin" type="button">Bejelentkezés</button>
+            </div>
+        </form>
 
-           </div>
-        </div>
+        <form class="log-form" id="Lform" action="/" novalidate style="display: none;">
+            <h1>Bejelentkezés</h1>
+            <div class="input-control">
+                <label for="log-email">Email</label>
+                <input id="log-email" name="email" type="text">
+                <p id="log-errorEmail" style="color: red; margin-top: 0;"></p>
+
+                <label for="log-username">Neved</label>
+                <input id="log-username" name="username" type="text">
+                <p class="error" id="log-errorUsername" style="color: red;"></p>
+            </div>
+
+            <button id="logSubmitBtn" type="button">Bejelentkezés</button>
+
+            <div class="text">
+                <p>Nincs még fiókja?</p>
+                <button id="Llogin" type="button">Regisztrálás</button>
+            </div>
+        </form>
+
     </div>
 
-   
+    <!-- A játék -->
     <div id="ghost" style="display: none;">
         <h2>Válassz!</h2>
 
@@ -64,9 +73,11 @@
         <p>Gép Pontja</p>
         <p id="gep-pontja">0</p>
 
+        <p id="nyeresek-szama">Győzelmek: 0</p>
+
         <button id="resi" onclick="Resi()">Új játszma</button>
     </div>
 
-    <script src="script.js"></script>
+    <script defer src="script.js"></script>
 </body>
 </html>
