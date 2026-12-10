@@ -91,6 +91,7 @@ document.getElementById("regSubmitBtn").onclick = function () {
 
     if (!hibaVan) {
         felhasznalok.push({ nev: username, email: email, nyeresszam: 0 })
+        console.log(felhasznalok)
         aktualisJatekos = username
         submitBtn.style.backgroundColor = "green"
         submitBtn.style.color = "white"
